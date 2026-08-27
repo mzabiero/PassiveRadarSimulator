@@ -1,0 +1,29 @@
+{
+    "transmitter": {
+        "position": [-2000, 0, 0],
+        "fc": 600000000.0,
+        "power": 100000.0,
+        "generatorType": "DVBT",
+        "fs": 10000000.0,
+        "signalLength": 0.5
+    },
+    "receiver": {
+        "position": [2000, 0, 0]
+    },
+    "targets": [
+        {
+            "type": "Drone",
+            "position": [2500, 0, 0],
+            "velocity": [-25.0, -5.0, 0.0],
+            "rcs": 0.1,
+            "bladeRcs": 0.05,
+            "blades": 4,
+            "bladeLength": 0.25,
+            "rpm": 2000
+        }
+    ],
+    "output": {
+        "filename": "Files/config1",
+        "format": ".bin"
+    }
+}
