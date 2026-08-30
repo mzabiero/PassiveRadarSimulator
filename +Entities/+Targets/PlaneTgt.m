@@ -4,10 +4,10 @@ classdef PlaneTgt < Entities.Targets.ITarget
             obj@Entities.Targets.ITarget(pos, vel, rcs);
         end
         
-        function sigOut = modulateSignal(obj, sigIn, t, lambda, ~)
+        function sigOut = modulateSignal(obj, sigIn, t, lambda, ~,v_bi)
             Logger.debug("Simulation Plane");
             
-            fd = -obj.velocity / lambda;
+            fd = -v_bi / lambda;
             dopplerPhase = exp(1i * 2 * pi * fd * t);
             sigOut = sqrt(obj.rcs) * sigIn .* dopplerPhase;
         end

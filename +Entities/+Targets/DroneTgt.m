@@ -17,7 +17,7 @@ classdef DroneTgt < Entities.Targets.ITarget
         
         function sigOut = modulateSignal(obj, sigIn, t, lambda, phi_bi, v_bi)
             omega = 2 * pi * (obj.rpm / 60);
-            numPoints = 20;
+            numPoints = 100;
             dr = obj.bladeLength / numPoints;
             p_vec = linspace(0, obj.bladeLength, numPoints);
             
@@ -28,6 +28,7 @@ classdef DroneTgt < Entities.Targets.ITarget
             
             bladesEcho = zeros(size(sigIn));
             for n = 1:obj.blades
+                Logger.debug("Simulating drone: %d / %d blade", n, obj.blades)
                 phi_offset = 2 * pi * (n - 1) / obj.blades;
                 phi_t = omega * t + phi_offset;
                 

@@ -11,10 +11,10 @@ classdef BirdTgt < Entities.Targets.ITarget
             obj.flapFrequency = flapFreq;
         end
         
-        function sigOut = modulateSignal(obj, sigIn, t, lambda, phi_bi)
+        function sigOut = modulateSignal(obj, sigIn, t, lambda, phi_bi, v_bi)
             Logger.debug("Simulation Bird");
 
-            fd = -obj.velocity / lambda;
+            fd = -v_bi / lambda;
             bodyDoppler = exp(1i * 2 * pi * fd * t);
             
             omegaFlap = 2 * pi * obj.flapFrequency;

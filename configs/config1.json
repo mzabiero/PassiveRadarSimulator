@@ -17,8 +17,18 @@
             "velocity": [-25.0, -5.0, 0.0],
             "rcs": 0.1,
             "bladeRcs": 0.05,
-            "blades": 4,
+            "blades": 3,
             "bladeLength": 0.25,
+            "rpm": 2000
+        },
+        {
+            "type": "Drone",
+            "position": [3000, 100, 200],
+            "velocity": [25.0, -30.0, 15.0],
+            "rcs": 0.1,
+            "bladeRcs": 0.05,
+            "blades": 3,
+            "bladeLength": 0.5,
             "rpm": 2000
         }
     ],

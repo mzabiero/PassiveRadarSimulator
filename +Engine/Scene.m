@@ -33,6 +33,7 @@ classdef Scene < handle
             phi_bi_all = zeros(numTargets, 1);
             
             for i = 1:numTargets
+                Logger.debug("Calculating positions %d / %d target", i, numTargets);
                 tgtPos = obj.targetList{i}.position(:);
                 vecTx = txPos - tgtPos;
                 vecRx = rxPos - tgtPos;
@@ -68,6 +69,7 @@ classdef Scene < handle
             survSig = refSig; 
             
             for i = 1:numTargets
+                Logger.debug("Simulating signals: %d / %d target", i, numTargets);
                 idxStartTgt = maxDelaySamples - tgtDelays(i) + 1;
                 tgtSlice = txSig(idxStartTgt : idxStartTgt + N - 1);
                 

@@ -1,9 +1,9 @@
-clear; clc; close all;
+%clear; clc; close all;
 
-clearTimers();
+%%clearTimers();
 initProject();
 Logger.setLevel(3);
-config = jsondecode(fileread('config1.json'));
+config = jsondecode(fileread('configs/plane_masking.json'));
 
 txParams = config.transmitter;
 tx = Entities.Transmitter(txParams.position, ...
@@ -14,6 +14,7 @@ tx = Entities.Transmitter(txParams.position, ...
                           txParams.signalLength);
 
 rxPos = config.receiver.position(:);
+txPos = tx.position(:);
 numTgts = length(config.targets);
 targetsList = cell(numTgts, 1);
 
@@ -26,6 +27,9 @@ for i = 1:length(config.targets)
     targetsList{i} = Entities.Targets.TargetBuilder.build(tConfig);
 end
 
+Gui.BistaticViewer.show(txPos, rxPos, targetsList);
+%Gui.BistaticViewer.show(txPos, rxPos, targetsList,true);
+%%
 scene = Engine.Scene(tx, rxPos, targetsList);
 [xRef, xSurv] = scene.getSignals();
 

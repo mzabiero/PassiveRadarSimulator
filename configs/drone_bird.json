@@ -1,0 +1,37 @@
+{
+    "transmitter": {
+        "position": [-2000, 0, 0],
+        "fc": 600e6,
+        "power": 100e3,
+        "generatorType": "DVBT",
+        "fs": 10e6,
+        "signalLength": 0.5
+    },
+    "receiver": {
+        "position": [2000, 0, 0]
+    },
+    "targets": [
+        {
+            "type": "Drone",
+            "position": [2500, 300, 0],
+            "velocity": [-20.0, -2.0, 0.0],
+            "rcs": 0.1,
+            "bladeRcs": 0.05,
+            "blades": 2,
+            "bladeLength": 0.5,
+            "rpm": 6000
+        },
+        {
+            "type": "Bird",
+            "position": [2700, -300, 0],
+            "velocity": [20.0, 5.0, 0.0],
+            "rcs": 0.01,
+            "wingSpan": 0.7,
+            "flapFreq": 6.0
+        }
+    ],
+    "output": {
+        "filename": "Files/config_drone_vs_bird",
+        "format": ".bin"
+    }
+}

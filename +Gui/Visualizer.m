@@ -10,7 +10,7 @@ classdef Visualizer < handle
             [fig, axList] = Gui.Visualizer.prepareFigure(fig, M, plotMode);
             
             for i = 1:M
-                plot(axList(i), t, real(signals(:, i)));
+                plot(axList(i), t, abs(signals(:, i)));
                 xlabel(axList(i), 'Czas [s]');
                 ylabel(axList(i), 'Amplituda');
                 grid(axList(i), 'on');
@@ -18,20 +18,21 @@ classdef Visualizer < handle
             Gui.Visualizer.addLegendOverlay(axList, M, plotMode);
         end
         
-        function fig = plotSpectrum(signals, fs, plotMode, fig)
-            if nargin < 5; fig = []; end
-            if nargin < 4 || isempty(plotMode); plotMode = 'overlay'; end
+        function fig = plotSpectrum(signals, fs, fc, plotMode, fig)
+            if nargin < 6; fig = []; end
+            if nargin < 5 || isempty(plotMode); plotMode = 'overlay'; end
+            if nargin < 3 || isempty(fc); fc = 0; end
             signals = Gui.Visualizer.formatSignals(signals);
             
             [N, M] = size(signals);
-            f = linspace(-fs/2, fs/2, N);
+            f = (linspace(-fs/2, fs/2, N) + fc)/ 1e6;
             
             [fig, axList] = Gui.Visualizer.prepareFigure(fig, M, plotMode);
             
             for i = 1:M
                 X = fftshift(fft(signals(:, i)));
                 plot(axList(i), f, 20*log10(abs(X) + eps));
-                xlabel(axList(i), 'Czestotliwosc [Hz]');
+                xlabel(axList(i), 'Częstotliwość [MHz]');
                 ylabel(axList(i), 'Amplituda [dB]');
                 grid(axList(i), 'on');
             end
