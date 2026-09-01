@@ -1,0 +1,30 @@
+{
+    "transmitter": {
+        "position": [-2000, 0, 0],
+        "fc": 600000000.0,
+        "power": 100000.0,
+        "generatorType": "DVBT",
+        "fs": 10000000.0,
+        "signalLength": 0.5
+    },
+    "receiver": {
+        "position": [2000, 0, 0]
+    },
+    "targets": [
+        {
+            "type": "ConDrone",
+            "position": [2100, 0, 0],
+            "velocity": [-20.0, 0.0, 0.0],
+            "rcs": 2,
+            "bladeRcs": 1.5,
+            "blades": 2,
+            "bladeLength": 0.5,
+            "rpm": 12000,
+            "numPoints": 100
+        }
+    ],
+    "output": {
+        "filename": "Files/one_drone",
+        "format": ".bin"
+    }
+}

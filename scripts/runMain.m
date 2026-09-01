@@ -3,7 +3,7 @@
 %%clearTimers();
 initProject();
 Logger.setLevel(3);
-config = jsondecode(fileread('configs/plane_masking.json'));
+config = jsondecode(fileread('configs/one_drone.json'));
 
 txParams = config.transmitter;
 tx = Entities.Transmitter(txParams.position, ...
